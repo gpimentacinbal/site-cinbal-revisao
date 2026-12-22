@@ -4404,6 +4404,11 @@ float dotScreen(vec2 pos, float ang, float freq, float v){
   d = mix(d, 1., smoothstep(.95,1.,v));
   return mix(d, v, smoothstep(.22,.55,w));
 }
+// Traço (textos, filetes, fundos chapados): de longe a cor é contínua e a letra fica nítida; de perto a retícula aparece
+float dotArt(vec2 pos, float ang, float freq, float v, float traco){
+  float w = length(fwidth(pos)) * freq * .75;
+  return mix(dotScreen(pos, ang, freq, v), v, traco * smoothstep(.09,.22,w));
+}
 `,f4=`
 uniform float uBend, uRoll, uCx, uCz, uR;
 void bend(vec3 p, out vec3 o, out vec3 n){
