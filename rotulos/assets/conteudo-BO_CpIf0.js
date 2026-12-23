@@ -1,0 +1,1 @@
+import{o as e}from"./base-DYzgV5vA.js";e&&requestAnimationFrame(function t(n){e.raf(n),requestAnimationFrame(t)});
